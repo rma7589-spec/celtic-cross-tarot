@@ -620,6 +620,89 @@ html.unlocked #lock{display:none}
 .foot-kakao span{font-size:12.5px;font-weight:600}
 .foot-kakao em{font-style:normal;font-size:10px;color:var(--txt-dim-2)}
 .foot-copy{margin:14px 0 0;font-size:10.5px;color:var(--txt-dim-2);line-height:1.75}
+
+/* ══ 뽑기 모드 · 🔀 자동 섞기 / 🖐️ 수동 배치 ══ */
+[hidden]{display:none!important}
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 8px;
+  border:1px solid rgba(212,175,55,.18);border-radius:13px;background:rgba(6,11,20,.5)}
+.modebar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:8px 6px;border-radius:9px;border:1px solid transparent;color:var(--txt-dim);
+  font-size:12px;font-weight:600;line-height:1.4;
+  transition:background .18s,border-color .18s,color .18s}
+.modebar button em{font-style:normal;font-size:9.5px;color:var(--txt-dim-2);font-weight:500;letter-spacing:.01em}
+.modebar button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(212,175,55,.19),rgba(212,175,55,.07));
+  border-color:rgba(212,175,55,.4);color:#F6EBCB;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.modebar button[aria-pressed="true"] em{color:var(--gold-2)}
+.modnote{margin:0 0 11px;font-size:10.8px;line-height:1.7;color:var(--txt-dim-2);
+  text-align:center;word-break:keep-all}
+
+/* 자동 섞기 스테이지 */
+.shufbox{position:relative;margin:0 0 12px;padding:13px 12px 11px;border-radius:14px;text-align:center;
+  border:1px solid rgba(212,175,55,.16);
+  background:radial-gradient(120% 100% at 50% -20%,rgba(212,175,55,.10),rgba(8,14,24,.45) 62%);
+  transition:border-color .3s,box-shadow .3s}
+.shufbox.shuffling{border-color:rgba(212,175,55,.42);
+  box-shadow:0 0 0 1px rgba(212,175,55,.1),0 0 28px rgba(212,175,55,.12)}
+.shufdeck{position:relative;width:64px;height:86px;margin:0 auto 10px}
+.shufdeck i{position:absolute;inset:0;border-radius:6px;border:1px solid rgba(212,175,55,.45);
+  background:linear-gradient(155deg,#22304E 0%,#101B2E 55%,#0A121F 100%);
+  box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.05);
+  transition:transform .35s ease}
+.shufdeck i::after{content:"✦";position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;color:rgba(212,175,55,.5);font-size:13px}
+.shufdeck i:nth-child(1){transform:translateX(-11px) rotate(-11deg)}
+.shufdeck i:nth-child(2){transform:translateX(-5px) rotate(-5deg)}
+.shufdeck i:nth-child(3){transform:translateX(1px)}
+.shufdeck i:nth-child(4){transform:translateX(6px) rotate(6deg)}
+.shufdeck i:nth-child(5){transform:translateX(11px) rotate(12deg)}
+.shufbox.shuffling .shufdeck i:nth-child(1){animation:shufA .38s ease-in-out infinite alternate}
+.shufbox.shuffling .shufdeck i:nth-child(2){animation:shufB .34s ease-in-out infinite alternate}
+.shufbox.shuffling .shufdeck i:nth-child(3){animation:shufC .4s ease-in-out infinite alternate}
+.shufbox.shuffling .shufdeck i:nth-child(4){animation:shufD .36s ease-in-out infinite alternate}
+.shufbox.shuffling .shufdeck i:nth-child(5){animation:shufE .42s ease-in-out infinite alternate}
+@keyframes shufA{from{transform:translate(-15px,-2px) rotate(-15deg)}to{transform:translate(-4px,1px) rotate(-3deg)}}
+@keyframes shufB{from{transform:translate(-9px,1px) rotate(-7deg)}to{transform:translate(0,-2px) rotate(2deg)}}
+@keyframes shufC{from{transform:translate(-3px,-1px) rotate(-2deg)}to{transform:translate(4px,2px) rotate(5deg)}}
+@keyframes shufD{from{transform:translate(3px,2px) rotate(3deg)}to{transform:translate(10px,-1px) rotate(9deg)}}
+@keyframes shufE{from{transform:translate(9px,-2px) rotate(9deg)}to{transform:translate(16px,1px) rotate(16deg)}}
+.shufbtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:13px 14px;border-radius:12px;font-size:13.5px;font-weight:700;
+  background:linear-gradient(180deg,#E9D493,#D4AF37);color:#20180A;
+  box-shadow:0 8px 22px rgba(212,175,55,.2);transition:transform .12s,opacity .2s}
+.shufbtn:active{transform:scale(.99)}
+.shufbtn:disabled{opacity:.6;box-shadow:none;cursor:default}
+.shufsub{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.shufsub .btn{font-size:11.5px;padding:7px 12px}
+.shufnote{font-size:10.5px;color:var(--txt-dim-2)}
+.shufstat{min-height:15px;margin:7px 0 0;font-size:10.8px;line-height:1.6;color:var(--txt-dim-2);
+  word-break:keep-all}
+
+/* 수동 배치 스테이지 */
+.stagemanual{margin:0 0 12px;padding:12px 13px;border-radius:14px;
+  border:1px solid rgba(212,175,55,.16);background:rgba(8,14,24,.42)}
+.mstep{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.mstep .mn{flex:0 0 auto;width:25px;height:25px;border-radius:50%;
+  border:1px solid rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;
+  font-family:Hahmlet,serif;font-size:12.5px;color:var(--gold-2)}
+.mstep .mt{flex:1;min-width:0}
+.mstep .mt b{display:block;font-size:12.3px;color:#F0E6CB;font-weight:600;line-height:1.45}
+.mstep .mt b span{color:var(--gold-2)}
+.mstep .mt em{display:block;font-style:normal;font-size:10.5px;color:var(--txt-dim-2);margin-top:1px}
+.stagemanual p{margin:0 0 10px;font-size:11.3px;line-height:1.78;color:var(--txt-dim);word-break:keep-all}
+.stagemanual p b{color:var(--gold-2);font-weight:600}
+.stagemanual .btn{font-size:11.3px;padding:8px 13px}
+
+/* 안내 모달 · 두 가지 방식 */
+.modeguide{display:grid;gap:7px}
+.mg{display:flex;gap:10px;padding:10px 12px;border-radius:11px;
+  border:1px solid rgba(212,175,55,.13);background:rgba(8,14,24,.38)}
+.mg .ic{flex:0 0 auto;font-size:14px;line-height:1.5}
+.mg b{display:block;font-size:12.3px;color:#F0E6CB;font-weight:600;margin-bottom:2px}
+.mg span{font-size:11.3px;line-height:1.75;color:var(--txt-dim);word-break:keep-all}
+.mg em{font-style:normal;color:var(--gold-2)}
+
+/* 배너 안내줄이 단어 중간에서 끊기지 않게 */
+.hello-line{word-break:keep-all}
 </style>
 <script>try{if(localStorage.getItem('chilmyodang_tarot_code_v1')==='1')document.documentElement.classList.add('unlocked');}catch(e){}</script>
 </head>
@@ -660,7 +743,7 @@ html.unlocked #lock{display:none}
     </div>
     <div class="top-act">
       <button class="btn ghost" id="btnGuide" aria-label="사용법 보기">📖 사용법</button>
-      <button class="btn gold" id="btnRandom" aria-label="랜덤으로 10장 채우기">🎲 랜덤 10장</button>
+      <button class="btn gold" id="btnRandom" aria-label="자동 섞기로 10장 뽑기">🎲 자동 10장</button>
       <button class="btn ghost" id="btnReset" aria-label="보드 초기화">🔄 초기화</button>
     </div>
   </header>
@@ -675,7 +758,8 @@ html.unlocked #lock{display:none}
     </button>
     <div class="hello-b" id="helloBody">
       <p>이 노트는 타로 카드가 아직 어색하거나, 직접 배우고 풀어 보고 싶은 분들이 쉽게 접근해 익힐 수 있도록 만들었습니다.</p>
-      <div class="hello-line"><b>1</b> 카드 덱 준비 · <b>2</b> 신상정보와 고민 · <b>3</b> 섞고 펼치기 · <b>4</b> 10장 배치 · <b>5</b> 추가 질문</div>
+      <div class="hello-line"><b>1</b> 뽑는 방식 고르기 · <b>2</b> 신상정보와 고민 · <b>3</b> 섞고 펼치기 · <b>4</b> 10장 배치 · <b>5</b> 추가 질문</div>
+      <div class="hello-line"><b>🔀 자동 섞기 + 자동 배치</b> 버튼 한 번으로 섞어서 1~10번 자리까지 · <b>🖐️ 수동 배치</b> 실물 카드를 보고 직접 배치</div>
       <button class="btn gold" id="helloGuide" type="button">📖 다섯 단계 사용법 자세히 보기</button>
     </div>
   </section>
@@ -715,6 +799,38 @@ html.unlocked #lock{display:none}
           <div class="rule"></div>
           <div class="cnt"><b id="filled">0</b> / 10</div>
         </div>
+
+        <!-- 뽑기 방식 · 자동 섞기 + 자동 배치 / 수동 배치 -->
+        <div class="modebar" id="modebar" role="group" aria-label="카드 뽑는 방식">
+          <button type="button" data-mode="auto" aria-pressed="true">🔀 자동 섞기 + 자동 배치<em>앱이 섞고 놓기까지</em></button>
+          <button type="button" data-mode="manual" aria-pressed="false">🖐️ 수동 배치<em>실물 카드 10장</em></button>
+        </div>
+        <p class="modnote" id="modeNote">앱이 78장을 섞어 1~10번 자리에 차례대로 놓습니다.</p>
+
+        <!-- 🔀 자동 섞기 + 자동 배치 -->
+        <div class="shufbox" id="stageAuto">
+          <div class="shufdeck" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="shufbtn" id="btnShuffle">🔀 카드 섞기 &amp; 10장 자동 배치</button>
+          <div class="shufsub">
+            <button type="button" class="btn ghost" id="btnDrawOne">🎴 한 장씩 뽑기</button>
+            <span class="shufnote">남은 카드에서 한 장씩</span>
+          </div>
+          <p class="shufstat" id="shufStat" role="status" aria-live="polite">준비되면 버튼을 눌러 주세요. 마음에 들지 않으면 몇 번이든 다시 섞을 수 있습니다.</p>
+        </div>
+
+        <!-- 🖐️ 수동 배치 -->
+        <div class="stagemanual" id="stageManual" hidden>
+          <div class="mstep">
+            <span class="mn" id="mNextNum">1</span>
+            <div class="mt">
+              <b>다음 자리 <span id="mNextLabel">현재</span></b>
+              <em>실물 카드를 뽑은 순서대로 놓아 주세요</em>
+            </div>
+          </div>
+          <p>실물 덱 1벌을 손으로 섞어 10장을 뽑은 뒤, 아래 <b>78장 카드 목록</b>에서 같은 카드를 찾아 1~10번 자리로 끌어다 놓거나 눌러서 배치하세요.</p>
+          <button type="button" class="btn ghost" id="btnGoDeck">📚 78장 카드 목록으로 가기</button>
+        </div>
+
         <div class="boardwrap">
           <div class="cross" id="cross"></div>
           <div class="staff" id="staff"></div>
@@ -798,21 +914,30 @@ html.unlocked #lock{display:none}
     <p class="g-intro">이 노트는 타로 카드가 아직 어색하거나, 직접 배우고 풀어 보고 싶은 분들이 쉽게 접근해 익힐 수 있도록 만들었습니다.</p>
     <ol class="steps">
       <li class="step"><span class="n">1</span><div>
-        <b>타로 카드 덱 1벌을 준비합니다.</b>
-        <p>실물 카드가 없다면 앱 안의 <em>🎲 랜덤 10장</em>으로도 충분히 연습할 수 있어요.</p></div></li>
+        <b>먼저 뽑는 방식을 고릅니다.</b>
+        <p>보드 위쪽에서 <em>🔀 자동 섞기 + 자동 배치</em> 또는 <em>🖐️ 수동 배치</em>를 고르세요. 실물 카드가 없으면 자동, 실물 덱을 직접 섞었다면 수동 배치입니다. 언제든 바꿀 수 있습니다.</p></div></li>
       <li class="step"><span class="n">2</span><div>
         <b>신상정보(이름·날짜 등)와 고민을 입력합니다.</b>
         <p>위쪽 <em>리딩 정보</em>에 이름 또는 이니셜과 날짜를 적고, 질문 칸에 고민을 적어 주세요. 내담자를 볼 때는 익명이나 이니셜로 적어도 됩니다.</p></div></li>
       <li class="step"><span class="n">3</span><div>
-        <b>질문할 내용을 떠올리며 카드를 섞고 펼칩니다.</b>
-        <p>실물 카드라면 손으로 섞어 펼쳐 주세요. 앱으로 연습할 때는 이 단계를 건너뛰어도 됩니다.</p></div></li>
+        <b>질문할 내용을 떠올리며 카드를 섞습니다.</b>
+        <p><em>자동 섞기 + 자동 배치</em>는 <em>카드 섞기 &amp; 10장 자동 배치</em> 버튼 한 번이면 됩니다. <em>수동 배치</em>는 실물 덱을 손으로 섞어 10장을 뽑아 펼쳐 두세요.</p></div></li>
       <li class="step"><span class="n">4</span><div>
-        <b>10장을 선택한 뒤 순번대로 배치합니다.</b>
-        <p><em>1~10번 켈틱크로스 자리</em>에 맞춰, 아래 78장 카드 목록에서 같은 카드를 찾아 자리로 끌어다 놓거나 눌러서 배치합니다. 정방향·역방향 전환도 지원합니다.</p></div></li>
+        <b>10장을 순번대로 배치합니다.</b>
+        <p><em>자동 섞기 + 자동 배치</em>는 1~10번 자리에 차례로 놓입니다. <em>수동 배치</em>는 아래 <em>78장 카드 목록</em>에서 같은 카드를 찾아 자리로 끌어다 놓거나 눌러서 배치합니다. 정방향·역방향 전환도 지원합니다.</p></div></li>
       <li class="step"><span class="n">5</span><div>
         <b>리딩 결과를 확인하고 추가 질문으로 마무리합니다.</b>
         <p>10칸 리딩 결과를 읽은 뒤, 아래 <em>추가 질문 &amp; 보충 리딩</em>에서 이어지는 질문과 보충 카드를 더해 나만의 리딩 노트로 마무리하세요.</p></div></li>
     </ol>
+    <h3 class="g-h">두 가지 뽑기 방식</h3>
+    <div class="modeguide">
+      <div class="mg"><span class="ic" aria-hidden="true">🔀</span><div>
+        <b>자동 섞기 + 자동 배치 — 실물 카드 없이</b>
+        <span>앱에서 78장을 섞어 <em>1~10번 자리까지 차례로</em> 놓습니다. <em>카드 섞기 &amp; 10장 자동 배치</em> 버튼 한 번이면 끝이고, 한 장씩 따로 뽑고 싶을 때는 <em>한 장씩 뽑기</em>를 쓰세요.</span></div></div>
+      <div class="mg"><span class="ic" aria-hidden="true">🖐️</span><div>
+        <b>수동 배치 — 실물 카드 10장</b>
+        <span>직접 덱을 섞어 뽑은 10장과 <em>같은 카드</em>를 아래 78장 목록에서 찾아, 1~10번 자리로 끌어다 놓거나 눌러서 배치합니다. 놓인 카드는 눌러 방향을 바꿀 수 있습니다.</span></div></div>
+    </div>
     <h3 class="g-h">열 자리의 뜻</h3>
     <ol class="posmap" id="guidePos"></ol>
     <h3 class="g-h">기록과 보관</h3>
@@ -975,7 +1100,7 @@ const EL_TIPS = {
 /* ── 상태 ───────────────────────────── */
 const SK = {q:'cc_q', field:'cc_field', slot:i=>'cc_slot_'+i};
 const state = {
-  q:'', field:'general', fieldManual:false, armed:null,
+  q:'', field:'general', fieldManual:false, armed:null, mode:'auto',
   slots:new Array(10).fill(null), newRev:false, tab:'all', search:''
 };
 
@@ -1052,6 +1177,7 @@ function renderBoard(){
   for (let i=1;i<=10;i++) renderSlot(i);
   const f = state.slots.filter(Boolean).length;
   $('#filled').textContent = f;
+  if (typeof refreshStage === 'function') refreshStage();
 }
 
 /* ── 덱 ─────────────────────────────── */
@@ -1085,9 +1211,20 @@ function renderDeck(){
     : `<div class="noresult">해당하는 카드가 없습니다.</div>`;
   $('#deckcount').textContent = `78장 중 ${list.length}장`;
   const f = state.slots.filter(Boolean).length;
+  if (state.mode === 'manual'){
+    const nx = f < 10 ? f + 1 : 0;
+    $('#dhint').innerHTML = f===0
+      ? '<b>수동 배치</b> — 실물 덱에서 뽑은 10장과 <b>같은 카드</b>를 찾아 자리로 끌어다 놓거나, 카드를 탭한 뒤 자리를 탭하세요.'
+      : (nx
+          ? `<b>수동 배치</b> — 지금 <b>${f}자리</b> 완료. 다음은 <b>${nx}번 · ${POS[nx-1].short}</b> 자리입니다.`
+          : '<b>수동 배치</b> — 열 자리가 모두 채워졌습니다. 카드를 눌러 방향이나 자리를 바꿀 수 있습니다.');
+    return;
+  }
   $('#dhint').innerHTML = f===0
-    ? '카드를 <b>끌어다</b> 자리에 놓거나, 카드를 <b>탭</b>하면 다음 빈 자리에 들어갑니다.'
-    : `지금 <b>${f}자리</b>가 채워졌습니다. 자리를 먼저 탭해 두고 카드를 탭하면 그 자리에 들어갑니다.`;
+    ? '<b>자동 섞기 + 자동 배치</b> — 위의 <b>카드 섞기 &amp; 10장 자동 배치</b>를 누르면 78장을 섞어 열 자리가 차례로 채워집니다. 직접 고르려면 카드를 탭하세요.'
+    : (f<10
+        ? `<b>자동 섞기</b> — <b>${f}자리</b>가 채워졌습니다. 남은 자리는 <b>한 장씩 뽑기</b>로 이어서 채울 수 있어요.`
+        : '<b>자동 섞기</b> — 열 자리가 모두 채워졌습니다. 다시 섞거나, 자리를 눌러 카드를 바꿔 보세요.');
 }
 
 /* ── 저장 ───────────────────────────── */
@@ -1104,6 +1241,8 @@ function save(){
 function load(){
   try{
     state.q = localStorage.getItem(SK.q) || '';
+    const savedMode = localStorage.getItem('cct_mode_v1');
+    if (savedMode === 'manual' || savedMode === 'auto') state.mode = savedMode;
     const f = localStorage.getItem(SK.field);
     if (f && FIELDS[f]) state.field = f;
     for (let i=1;i<=10;i++){
@@ -1651,7 +1790,7 @@ function init(){
   });
 
   // 랜덤 / 초기화
-  $('#btnRandom').addEventListener('click', randomFill);
+  $('#btnRandom').addEventListener('click', dealTen);
   $('#btnReset').addEventListener('click', ()=>{
     if (!state.slots.some(Boolean)){
       toast('이미 보드가 비어 있습니다.');
@@ -1986,6 +2125,100 @@ function restoreData(file){
   fr.readAsText(file);
 }
 
+/* ── 뽑기 모드 · 🔀 자동 섞기 + 자동 배치 / 🖐️ 수동 배치 ── */
+const MODE_KEY = 'cct_mode_v1';
+let dealing = false;
+const dealTimers = [];
+
+function modeNow(){ return state.mode === 'manual' ? 'manual' : 'auto'; }
+function modeNoteText(m){
+  return m === 'manual'
+    ? '실물 카드 10장을 보고 아래 78장 목록에서 같은 카드를 자리로 옮깁니다.'
+    : '앱이 78장을 섞어 1~10번 자리에 차례대로 놓습니다.';
+}
+function refreshStage(){
+  const manual = modeNow() === 'manual';
+  const a = $('#stageAuto'), m = $('#stageManual'), note = $('#modeNote');
+  if (a) a.hidden = manual;
+  if (m) m.hidden = !manual;
+  if (note) note.textContent = modeNoteText(modeNow());
+  if (manual){
+    const n = nextEmpty();
+    const num = $('#mNextNum'), lab = $('#mNextLabel');
+    if (num) num.textContent = n ? String(n) : '✓';
+    if (lab) lab.textContent = n ? POS[n-1].short : '열 자리 완성';
+  }
+}
+function setMode(m, quiet){
+  state.mode = (m === 'manual') ? 'manual' : 'auto';
+  try{ localStorage.setItem(MODE_KEY, state.mode); }catch(e){}
+  document.querySelectorAll('#modebar [data-mode]').forEach(b =>
+    b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false'));
+  refreshStage();
+  if ($('#rail')) renderDeck();
+  if (!quiet) toast(modeNow() === 'manual'
+    ? '🖐️ 수동 배치 — 실물 카드 10장을 자리에 놓아 주세요'
+    : '🔀 자동 섞기 + 자동 배치 — 버튼 한 번이면 열 장이 펼쳐집니다');
+}
+function pickTenCards(){
+  const pool = CARDS.slice();
+  for (let i=pool.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  return pool.slice(0,10).map(c => ({id:c.id, rev:Math.random() < 0.32}));
+}
+function clearDealTimers(){ while (dealTimers.length) clearTimeout(dealTimers.pop()); }
+function dealTen(){
+  if (dealing) return;
+  if (modeNow() !== 'auto') setMode('auto', true);
+  dealing = true; clearDealTimers();
+  const box = $('#stageAuto'), btn = $('#btnShuffle'), one = $('#btnDrawOne'), stat = $('#shufStat');
+  const had = state.slots.filter(Boolean).length;
+  const ten = pickTenCards();
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (btn) btn.disabled = true;
+  if (one) one.disabled = true;
+  if (box) box.classList.add('shuffling');
+  if (stat) stat.textContent = '78장을 섞는 중…';
+  state.armed = null;
+  dealTimers.push(setTimeout(() => {
+    state.slots = new Array(10).fill(null);
+    renderBoard();
+    let i = 0;
+    const putOne = () => {
+      state.slots[i] = ten[i];
+      renderBoard();
+      const sl = document.querySelector(`.slot[data-slot="${i+1}"]`);
+      if (sl){ sl.classList.add('flash'); setTimeout(() => sl.classList.remove('flash'), 500); }
+      if (stat) stat.textContent = `${i+1} / 10 — ${CARD_BY_ID[ten[i].id].ko}${ten[i].rev ? ' · 역방향' : ''}`;
+      i++;
+      if (i < 10){ dealTimers.push(setTimeout(putOne, reduce ? 40 : 95)); return; }
+      if (box) box.classList.remove('shuffling');
+      if (btn) btn.disabled = false;
+      if (one) one.disabled = false;
+      dealing = false;
+      if (stat) stat.textContent = had
+        ? '새로 10장을 뽑았습니다. 마음에 들지 않으면 한 번 더 섞어 보세요.'
+        : '10장이 모두 놓였습니다. 카드를 눌러 방향을 바꾸거나 다른 카드로 바꿀 수 있어요.';
+      save(); afterChange();
+      refreshStage();
+      toast('열 자리에 카드를 놓았습니다 ✦');
+    };
+    putOne();
+  }, reduce ? 140 : 780));
+}
+function drawOne(){
+  if (dealing) return;
+  const used = new Set(state.slots.filter(Boolean).map(s => s.id));
+  const pool = CARDS.filter(c => !used.has(c.id));
+  if (!pool.length){ toast('남은 카드가 없습니다. 초기화한 뒤 다시 뽑아 주세요.'); return; }
+  const n = state.armed || nextEmpty();
+  if (!n){ toast('열 자리가 모두 찼습니다. 초기화하거나 자리를 비운 뒤 뽑아 주세요.'); return; }
+  const c = pool[Math.floor(Math.random() * pool.length)];
+  const rev = Math.random() < 0.32;
+  place(n, c.id, rev);
+  const stat = $('#shufStat');
+  if (stat) stat.textContent = `${n}번 자리에 ${c.ko}${rev ? ' · 역방향' : ''} ✦`;
+}
+
 /* ── 초기화 ─────────────────────────── */
 function initSale(){
   // 0) 잠금 중에는 뒤쪽 앱을 키보드·스크린리더에서 가린다
@@ -2044,6 +2277,25 @@ function initSale(){
   const gp = $('#guidePos');
   if (gp) gp.innerHTML = POS.map(p =>
     `<li><b>${p.n}</b><span>${esc(p.short)}</span><em>${esc(p.ask)}</em></li>`).join('');
+
+  // 2-1) 뽑기 방식 — 🔀 자동 섞기 + 자동 배치 / 🖐️ 수동 배치
+  const mb = $('#modebar');
+  if (mb) mb.addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]'); if (!b) return;
+    if (dealing){ toast('카드를 섞는 중입니다. 잠시만 기다려 주세요.'); return; }
+    if (b.dataset.mode === state.mode) return;
+    setMode(b.dataset.mode);
+  });
+  if ($('#btnShuffle')) $('#btnShuffle').addEventListener('click', dealTen);
+  if ($('#btnDrawOne')) $('#btnDrawOne').addEventListener('click', drawOne);
+  if ($('#btnGoDeck')) $('#btnGoDeck').addEventListener('click', () => {
+    const deck = $('#rail'); if (!deck) return;
+    deck.scrollIntoView({behavior:'smooth', block:'center'});
+    const s = $('#search');
+    if (s) setTimeout(() => { try{ s.focus({preventScroll:true}); }catch(e){} }, 420);
+  });
+  setMode(state.mode || 'auto', true);
+  refreshStage();
 
   // 3) 신상정보
   loadMeta();
