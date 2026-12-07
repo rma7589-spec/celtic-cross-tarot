@@ -1988,6 +1988,17 @@ function restoreData(file){
 
 /* ── 초기화 ─────────────────────────── */
 function initSale(){
+  // 0) 잠금 중에는 뒤쪽 앱을 키보드·스크린리더에서 가린다
+  const gateTargets = document.querySelectorAll('.wrap, .scrim, .menu, .toast, .sheet');
+  function setGate(locked){
+    document.documentElement.classList.toggle('unlocked', !locked);
+    gateTargets.forEach(el => {
+      try{ el.inert = locked; }catch(e){}
+      el.setAttribute('aria-hidden', locked ? 'true' : 'false');
+    });
+  }
+  if (!document.documentElement.classList.contains('unlocked')) setGate(true);
+
   // 1) 입장 코드
   const lf = $('#lockForm');
   if (lf){
@@ -1997,7 +2008,7 @@ function initSale(){
       const v = (input.value || '').trim().toUpperCase();
       if (v === PASSCODE){
         try{ localStorage.setItem(GATE_KEY, '1'); }catch(err){}
-        document.documentElement.classList.add('unlocked');
+        setGate(false);
         if (msg) msg.textContent = '';
         input.value = '';
         toast('입장 코드가 확인되었습니다 ✦');
